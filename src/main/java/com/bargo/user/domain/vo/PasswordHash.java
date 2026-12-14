@@ -6,6 +6,7 @@ public final class PasswordHash {
     private final String value;
 
     private PasswordHash(String value) {
+        validate(value);
         this.value = value;
     }
 
@@ -36,5 +37,16 @@ public final class PasswordHash {
 
     public String getValue() {
         return value;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        return this == other
+                || (other instanceof PasswordHash that && value.equals(that.value));
+    }
+
+    @Override
+    public int hashCode() {
+        return value.hashCode();
     }
 }
